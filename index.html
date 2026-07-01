@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کلاچ‌مارکت | فروشگاه تخصصی دیسک، صفحه و گیربکس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+  :root{
+    --ink:#15181B;
+    --steel:#20242A;
+    --steel-2:#2B3038;
+    --paper:#F5F2EA;
+    --paper-2:#EDE9DE;
+    --line:#3A4048;
+    --line-soft:rgba(255,255,255,0.08);
+    --amber:#E8871E;
+    --amber-dark:#B8650F;
+    --rust:#C6491F;
+    --ok:#5B8C3A;
+    --muted:#9A9E9F;
+    --muted-dark:#6B6F73;
+    --white:#FFFFFF;
+    --font-body:'Vazirmatn',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--font-body); background:var(--paper); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  .eyebrow{font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; color:var(--amber); text-transform:uppercase; display:flex; align-items:center; gap:8px;}
+  .eyebrow::before{content:''; width:16px; height:1px; background:var(--amber);}
+
+  /* ===== header ===== */
+  header{position:sticky; top:0; z-index:50; background:var(--ink); border-bottom:1px solid var(--line-soft);}
+  .topbar{display:flex; align-items:center; justify-content:space-between; padding:9px 0; font-size:12.5px; color:var(--muted); border-bottom:1px solid var(--line-soft);}
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; width:100%;}
+  .topbar-links{display:flex; gap:22px;}
+  .topbar-links span{display:flex; align-items:center; gap:6px;}
+  .sms-login{display:flex; align-items:center; gap:6px; color:var(--amber);}
+  .navrow{display:flex; align-items:center; justify-content:space-between; padding:15px 0;}
+  .logo{display:flex; align-items:center; gap:10px;}
+  .logo-mark{width:38px; height:38px; border-radius:6px; background:var(--amber); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;}
+  .logo-text p{margin:0; line-height:1.25;}
+  .logo-text .name{font-weight:700; font-size:17px; color:var(--white);}
+  .logo-text .tag{font-size:11px; color:var(--muted); font-family:var(--font-mono); letter-spacing:0.04em;}
+  .navlinks{display:flex; gap:24px; font-size:14px; color:#D8DADC;}
+  .navlinks a{padding:8px 0; border-bottom:2px solid transparent;}
+  .navlinks a:hover{border-color:var(--amber); color:var(--white);}
+  .nav-actions{display:flex; align-items:center; gap:16px; color:#D8DADC; font-size:19px;}
+  .nav-actions .badge-dot{position:relative;}
+  .nav-actions .badge-dot::after{content:attr(data-count); position:absolute; top:-6px; left:-8px; background:var(--amber); color:var(--ink); font-size:9px; font-family:var(--font-mono); width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+  .nav-actions .cart-btn{display:flex; align-items:center; gap:8px; background:var(--amber); color:var(--ink); padding:8px 16px; border-radius:6px; font-size:13.5px; font-weight:600; border:none;}
+  .catbar{background:var(--steel); border-top:1px solid var(--line-soft);}
+  .catbar .wrap{display:flex; align-items:center; gap:24px; overflow-x:auto; padding:10px 28px; font-size:12.5px; color:#C6C9CB;}
+  .catbar span{display:flex; align-items:center; gap:6px; white-space:nowrap;}
+  .catbar i{color:var(--amber); font-size:14px;}
+  .catbar .more-cats{color:var(--amber); font-family:var(--font-mono); font-size:11.5px;}
+
+  /* ===== hero ===== */
+  .hero{background:var(--ink); color:var(--white); position:relative; overflow:hidden;
+    background-image:linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:42px 42px;}
+  .hero::after{content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 70% at 75% 40%, rgba(232,135,30,0.14), transparent 70%); pointer-events:none;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center; padding:64px 0 40px; position:relative;}
+  .hero h1{font-size:38px; font-weight:800; line-height:1.35; margin:16px 0 16px; max-width:560px;}
+  .hero h1 em{color:var(--amber); font-style:normal;}
+  .hero p.lead{color:#B9BCBE; font-size:15px; max-width:480px; margin-bottom:24px;}
+  .hero-tags{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px;}
+  .hero-tags span{font-size:11.5px; font-family:var(--font-mono); border:1px solid var(--line); color:var(--muted); padding:5px 11px; border-radius:20px;}
+  .hero-ctas{display:flex; gap:12px; margin-bottom:32px;}
+  .btn-primary{background:var(--amber); color:var(--ink); border:none; padding:13px 26px; border-radius:6px; font-weight:700; font-size:14.5px; display:flex; align-items:center; gap:8px;}
+  .btn-ghost{background:transparent; color:var(--white); border:1px solid var(--line); padding:13px 26px; border-radius:6px; font-weight:600; font-size:14.5px;}
+  .hero-specs{display:flex; gap:34px; font-family:var(--font-mono);}
+  .hero-specs div p:first-child{font-size:21px; font-weight:700; color:var(--white);}
+  .hero-specs div p:last-child{font-size:11px; color:var(--muted); margin-top:2px;}
+  .hero-visual{position:relative;}
+  .part-card{background:var(--steel); border:1px solid var(--line); border-radius:10px; padding:20px;}
+  .part-card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;}
+  .part-code{font-family:var(--font-mono); font-size:11px; color:var(--amber);}
+  .part-card svg{width:100%; height:190px;}
+  .part-card-labels{display:flex; justify-content:space-between; margin-top:10px; font-family:var(--font-mono); font-size:11px; color:var(--muted);}
+  .part-thumbs{display:flex; gap:6px; margin-top:14px;}
+  .part-thumbs div{width:34px; height:34px; border-radius:5px; background:var(--ink); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:14px;}
+  .part-thumbs div.active{border-color:var(--amber); color:var(--amber);}
+
+  /* ===== finder ===== */
+  .finder{background:var(--steel-2); color:var(--white); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft);}
+  .finder .wrap{padding:24px 28px;}
+  .finder-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .finder-head-left{display:flex; align-items:center; gap:10px; color:var(--muted);}
+  .finder-head-left i{color:var(--amber); font-size:18px;}
+  .finder-head-left span{font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.04em;}
+  .finder-search{display:flex; align-items:center; gap:8px; background:var(--ink); border:1px solid var(--line); border-radius:6px; padding:8px 12px; width:280px;}
+  .finder-search input{background:none; border:none; color:var(--white); font-size:13px; width:100%; font-family:var(--font-body);}
+  .finder-search input:focus{outline:none;}
+  .finder-search i{color:var(--muted);}
+  .finder-row{display:grid; grid-template-columns:repeat(5,1fr) auto; gap:12px; align-items:end;}
+  .finder-field label{display:block; font-size:11.5px; color:var(--muted); margin-bottom:6px;}
+  .finder-field select, .finder-field input[type=range]{width:100%; background:var(--ink); border:1px solid var(--line); color:var(--white); border-radius:6px; padding:10px 12px; font-size:13px; font-family:var(--font-body);}
+  .finder-btn{background:var(--amber); color:var(--ink); border:none; border-radius:6px; padding:11px 20px; font-weight:700; font-size:13px; white-space:nowrap;}
+  .finder-result{margin-top:14px; font-size:13px; color:var(--muted); font-family:var(--font-mono);}
+  .finder-result b{color:var(--amber);}
+
+  section.block{padding:60px 0;}
+  .block-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:30px;}
+  .block-head h2{font-size:25px; font-weight:800; margin-top:10px;}
+  .block-head .more{font-size:13.5px; color:var(--amber-dark); font-weight:600; display:flex; align-items:center; gap:6px;}
+
+  .cat-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:14px;}
+  .cat-card{background:var(--white); border:1px solid var(--paper-2); border-radius:10px; padding:20px 14px; text-align:center; transition:border-color .15s;}
+  .cat-card:hover{border-color:var(--amber);}
+  .cat-card i{font-size:25px; color:var(--amber-dark); margin-bottom:10px;}
+  .cat-card p.name{font-size:12.5px; font-weight:600;}
+  .cat-card p.count{font-size:10.5px; color:var(--muted-dark); font-family:var(--font-mono); margin-top:3px;}
+  .cat-more{grid-column:span 6; text-align:center; margin-top:6px; font-size:12px; color:var(--muted-dark); font-family:var(--font-mono);}
+
+  .prod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .prod-card{background:var(--white); border:1px solid var(--paper-2); border-radius:12px; overflow:hidden; display:flex; flex-direction:column;}
+  .prod-media{height:132px; background:var(--paper-2); display:flex; align-items:center; justify-content:center; position:relative;}
+  .prod-media i.icon-main{font-size:40px; color:var(--muted-dark); opacity:0.55;}
+  .prod-badge{position:absolute; top:9px; left:9px; font-size:10px; font-family:var(--font-mono); background:var(--ink); color:var(--white); padding:3px 7px; border-radius:4px;}
+  .prod-actions{position:absolute; top:9px; right:9px; display:flex; flex-direction:column; gap:6px;}
+  .prod-actions i{width:24px; height:24px; background:rgba(255,255,255,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12.5px; color:var(--muted-dark);}
+  .prod-imgdots{position:absolute; bottom:8px; right:0; left:0; display:flex; justify-content:center; gap:4px;}
+  .prod-imgdots span{width:4px; height:4px; border-radius:50%; background:var(--muted-dark); opacity:0.4;}
+  .prod-imgdots span.on{opacity:1; background:var(--amber);}
+  .prod-body{padding:13px; display:flex; flex-direction:column; gap:7px; flex:1;}
+  .prod-title{font-size:13px; font-weight:600; line-height:1.4; min-height:37px;}
+  .prod-meta{display:flex; justify-content:space-between; font-size:11px; color:var(--muted-dark);}
+  .prod-meta .rate{color:#B8860F; display:flex; align-items:center; gap:3px;}
+  .prod-spec{font-size:10.5px; color:var(--muted-dark); font-family:var(--font-mono); background:var(--paper); border-radius:4px; padding:4px 7px; width:fit-content;}
+  .prod-stock{font-size:10.5px; padding:2px 8px; border-radius:20px; width:fit-content;}
+  .stock-yes{background:rgba(91,140,58,0.12); color:var(--ok);}
+  .stock-no{background:rgba(198,73,31,0.12); color:var(--rust);}
+  .prod-foot{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:5px;}
+  .prod-price{font-family:var(--font-mono); font-weight:700; font-size:13.5px;}
+  .prod-price small{font-size:10px; color:var(--muted-dark); font-weight:400;}
+  .add-btn{background:var(--ink); color:var(--white); border:none; border-radius:6px; width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-size:15px;}
+  .notify-btn{background:none; border:1px solid var(--line); color:var(--muted-dark); border-radius:6px; padding:5px 9px; font-size:10.5px; display:flex; align-items:center; gap:4px;}
+
+  .related-strip{display:flex; gap:12px; margin-top:20px; overflow-x:auto; padding-bottom:4px;}
+  .related-strip .r-item{flex:0 0 130px; background:var(--white); border:1px solid var(--paper-2); border-radius:10px; padding:10px; text-align:center;}
+  .related-strip .r-item i{font-size:22px; color:var(--muted-dark); margin-bottom:8px;}
+  .related-strip .r-item p{font-size:11px;}
+  .related-label{font-size:12px; color:var(--muted-dark); margin-top:26px; margin-bottom:2px; display:flex; align-items:center; gap:6px;}
+
+  /* admin panel preview */
+  .admin-block{background:var(--steel); color:var(--white);}
+  .admin-block .block-head h2, .admin-block .eyebrow{color:var(--white);}
+  .admin-mock{background:var(--ink); border:1px solid var(--line); border-radius:12px; padding:22px; }
+  .admin-topline{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
+  .admin-topline span{font-family:var(--font-mono); font-size:11.5px; color:var(--muted);}
+  .admin-metrics{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px;}
+  .admin-metric{background:var(--steel); border-radius:8px; padding:14px;}
+  .admin-metric p.label{font-size:11px; color:var(--muted); margin-bottom:6px;}
+  .admin-metric p.val{font-family:var(--font-mono); font-size:19px; font-weight:700;}
+  .admin-metric p.delta{font-size:10.5px; color:var(--ok); margin-top:4px;}
+  .admin-body{display:grid; grid-template-columns:1.3fr 1fr; gap:14px;}
+  .admin-panel-card{background:var(--steel); border-radius:8px; padding:16px;}
+  .admin-panel-card h5{font-size:12.5px; margin-bottom:12px; color:var(--muted);}
+  .admin-row{display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--line-soft); font-size:12px;}
+  .admin-row:last-child{border-bottom:none;}
+  .admin-row .st{font-size:10px; padding:2px 7px; border-radius:20px;}
+  .st-paid{background:rgba(91,140,58,0.15); color:#8FC469;}
+  .st-pending{background:rgba(232,135,30,0.15); color:var(--amber);}
+  .stockbar{margin-bottom:12px;}
+  .stockbar-top{display:flex; justify-content:space-between; font-size:11.5px; margin-bottom:5px; color:var(--muted);}
+  .stockbar-track{height:5px; background:var(--line-soft); border-radius:4px; overflow:hidden;}
+  .stockbar-fill{height:100%; background:var(--amber);}
+
+  /* payment */
+  .pay-strip{background:var(--paper-2);}
+  .pay-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .pay-card{background:var(--white); border:1px solid var(--paper-2); border-radius:10px; padding:20px; text-align:center;}
+  .pay-card i{font-size:24px; color:var(--amber-dark); margin-bottom:10px;}
+  .pay-card p.t{font-weight:600; font-size:13.5px; margin-bottom:4px;}
+  .pay-card p.d{font-size:11.5px; color:var(--muted-dark);}
+  .bank-logos{display:flex; justify-content:center; gap:12px; margin-top:22px; font-family:var(--font-mono); font-size:11.5px; color:var(--muted-dark); flex-wrap:wrap;}
+  .bank-logos span{border:1px solid var(--line); background:var(--white); padding:6px 12px; border-radius:5px;}
+
+  /* seo strip */
+  .seo-strip{background:var(--ink); color:var(--white);}
+  .seo-row{display:grid; grid-template-columns:repeat(5,1fr); gap:0;}
+  .seo-item{padding:24px 18px; border-left:1px solid var(--line-soft); text-align:center;}
+  .seo-item:last-child{border-left:none;}
+  .seo-item i{font-size:19px; color:var(--amber); margin-bottom:10px;}
+  .seo-item p{font-size:12px; color:var(--muted);}
+
+  /* blog */
+  .blog-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .blog-card{background:var(--white); border:1px solid var(--paper-2); border-radius:12px; overflow:hidden;}
+  .blog-media{height:110px; background:var(--paper-2); display:flex; align-items:center; justify-content:center;}
+  .blog-media i{font-size:30px; color:var(--muted-dark); opacity:0.5;}
+  .blog-body{padding:14px;}
+  .blog-cat{font-size:10.5px; color:var(--amber-dark); font-family:var(--font-mono); margin-bottom:6px;}
+  .blog-title{font-size:13.5px; font-weight:600; line-height:1.5; margin-bottom:6px;}
+  .blog-meta{font-size:11px; color:var(--muted-dark);}
+
+  /* reviews */
+  .review-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .review-card{background:var(--white); border:1px solid var(--paper-2); border-radius:12px; padding:18px;}
+  .review-stars{color:#B8860F; font-size:12px; margin-bottom:10px;}
+  .review-text{font-size:12.5px; color:var(--muted-dark); line-height:1.7; margin-bottom:12px;}
+  .review-user{display:flex; align-items:center; gap:8px; font-size:12px;}
+  .review-avatar{width:26px; height:26px; border-radius:50%; background:var(--paper-2); display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--muted-dark); font-weight:600;}
+
+  /* why-us */
+  .why-strip{background:var(--ink); color:var(--white);}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0;}
+  .why-item{padding:28px 22px; border-left:1px solid var(--line-soft);}
+  .why-item:last-child{border-left:none;}
+  .why-item i{font-size:21px; color:var(--amber); margin-bottom:12px;}
+  .why-item p.t{font-weight:600; font-size:14px; margin-bottom:5px;}
+  .why-item p.d{font-size:12px; color:var(--muted); line-height:1.6;}
+
+  /* marketplace */
+  .market-strip{background:var(--paper-2); padding:26px 0;}
+  .market-head{text-align:center; margin-bottom:16px;}
+  .market-head p.t{font-size:13px; font-weight:600;}
+  .market-head p.d{font-size:11.5px; color:var(--muted-dark); margin-top:3px;}
+  .market-row{display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .market-row span{display:flex; align-items:center; gap:7px; background:var(--white); border:1px dashed var(--line); color:var(--muted-dark); padding:9px 18px; border-radius:20px; font-size:12.5px; font-family:var(--font-mono);}
+  .market-row span i{color:var(--amber-dark);}
+
+  .brand-strip{background:var(--white); padding:20px 0; border-top:1px solid var(--paper-2); border-bottom:1px solid var(--paper-2);}
+  .brand-row{display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:14px; font-weight:600; color:var(--muted-dark); flex-wrap:wrap; gap:14px;}
+
+  footer{background:var(--ink); color:var(--muted); padding:46px 0 20px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:30px; padding-bottom:30px; border-bottom:1px solid var(--line-soft);}
+  .foot-grid h4{color:var(--white); font-size:13px; margin-bottom:14px;}
+  .foot-grid ul{list-style:none; display:flex; flex-direction:column; gap:9px; font-size:12.5px;}
+  .foot-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:18px; font-size:11.5px;}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .finder-row{grid-template-columns:1fr 1fr;}
+    .finder-search{width:100%;}
+    .finder-head{flex-direction:column; align-items:flex-start; gap:10px;}
+    .cat-grid{grid-template-columns:repeat(3,1fr);}
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .why-item{border-left:none; border-bottom:1px solid var(--line-soft);}
+    .seo-row{grid-template-columns:repeat(2,1fr);}
+    .seo-item{border-left:none; border-bottom:1px solid var(--line-soft);}
+    .admin-metrics{grid-template-columns:repeat(2,1fr);}
+    .admin-body{grid-template-columns:1fr;}
+    .pay-grid, .blog-grid, .review-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="topbar-links">
+        <span><i class="ti ti-truck-delivery"></i>ارسال به سراسر ایران</span>
+        <span><i class="ti ti-phone"></i>021-9100XXXX</span>
+      </div>
+      <div class="topbar-links">
+        <span class="sms-login"><i class="ti ti-device-mobile"></i>ورود / ثبت‌نام با پیامک</span>
+        <span><i class="ti ti-map-pin"></i>پیگیری سفارش</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap navrow">
+    <div class="logo">
+      <div class="logo-mark"><i class="ti ti-disc"></i></div>
+      <div class="logo-text">
+        <p class="name">کلاچ‌مارکت</p>
+        <p class="tag">CLUTCHMARKET.IR</p>
+      </div>
+    </div>
+    <nav class="navlinks">
+      <a href="#cats">دسته‌بندی‌ها</a>
+      <a href="#finder">جستجوی پیشرفته</a>
+      <a href="#best">پرفروش‌ها</a>
+      <a href="#blog">وبلاگ آموزشی</a>
+      <a href="#admin">پنل مدیریت</a>
+    </nav>
+    <div class="nav-actions">
+      <i class="ti ti-heart badge-dot" data-count="3"></i>
+      <i class="ti ti-scale badge-dot" data-count="2"></i>
+      <button class="cart-btn"><i class="ti ti-shopping-cart"></i>سبد خرید</button>
+    </div>
+  </div>
+  <div class="catbar">
+    <div class="wrap">
+      <span><i class="ti ti-disc"></i>دیسک و صفحه کلاچ</span>
+      <span><i class="ti ti-circles"></i>بلبرینگ کلاچ</span>
+      <span><i class="ti ti-box"></i>کیت کلاچ</span>
+      <span><i class="ti ti-droplet"></i>روغن گیربکس</span>
+      <span><i class="ti ti-settings"></i>قطعات مصرفی گیربکس</span>
+      <span><i class="ti ti-plug-connected"></i>لوازم جانبی گیربکس</span>
+      <span class="more-cats">+34 زیردسته دیگر</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">کاتالوگ تخصصی سیستم انتقال قدرت</p>
+      <h1>قطعه دقیق برای موتور شما، <em>تضمین اصالت</em> برای خیال شما</h1>
+      <p class="lead">دیسک، صفحه، بلبرینگ کلاچ، کیت کلاچ، روغن گیربکس و قطعات مصرفی گیربکس با کد فنی مشخص، استعلام فوری بر اساس مدل خودرو.</p>
+      <div class="hero-tags">
+        <span><i class="ti ti-bolt"></i> سرعت بارگذاری بالا</span>
+        <span><i class="ti ti-device-mobile"></i> ریسپانسیو کامل</span>
+        <span><i class="ti ti-palette"></i> طراحی کاملاً اختصاصی</span>
+      </div>
+      <div class="hero-ctas">
+        <button class="btn-primary"><i class="ti ti-search"></i>پیدا کردن قطعه خودرو</button>
+        <button class="btn-ghost">مشاهده کاتالوگ</button>
+      </div>
+      <div class="hero-specs">
+        <div><p>+2,400</p><p>قطعه فعال در انبار</p></div>
+        <div><p>+40</p><p>دسته‌بندی نامحدود</p></div>
+        <div><p>36</p><p>برند معتبر داخلی و خارجی</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="part-card">
+        <div class="part-card-top">
+          <span class="part-code">SKU · CL-206-4820</span>
+          <span class="part-code">کیت کلاچ / پژو 206</span>
+        </div>
+        <svg viewBox="0 0 300 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="150" cy="95" r="72" stroke="#E8871E" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <circle cx="150" cy="95" r="56" stroke="#5A6069" stroke-width="1.2"/>
+          <circle cx="150" cy="95" r="20" stroke="#E8871E" stroke-width="1.6"/>
+          <circle cx="150" cy="95" r="6" fill="#E8871E"/>
+          <g stroke="#5A6069" stroke-width="1.2">
+            <line x1="150" y1="39" x2="150" y2="23"/>
+            <line x1="150" y1="151" x2="150" y2="167"/>
+            <line x1="94" y1="95" x2="78" y2="95"/>
+            <line x1="206" y1="95" x2="222" y2="95"/>
+          </g>
+          <g fill="#8B9096">
+            <circle cx="150" cy="39" r="3"/><circle cx="150" cy="151" r="3"/>
+            <circle cx="94" cy="95" r="3"/><circle cx="206" cy="95" r="3"/>
+            <circle cx="169" cy="55" r="3"/><circle cx="131" cy="135" r="3"/>
+            <circle cx="169" cy="135" r="3"/><circle cx="131" cy="55" r="3"/>
+          </g>
+          <text x="18" y="20" fill="#9A9E9F" font-size="9" font-family="JetBrains Mono">Ø 228mm</text>
+          <text x="222" y="185" fill="#9A9E9F" font-size="9" font-family="JetBrains Mono">21T</text>
+        </svg>
+        <div class="part-card-labels">
+          <span>OEM 2050.A8</span>
+          <span>ضمانت 12 ماهه</span>
+        </div>
+        <div class="part-thumbs">
+          <div class="active"><i class="ti ti-photo"></i></div>
+          <div><i class="ti ti-photo"></i></div>
+          <div><i class="ti ti-photo"></i></div>
+          <div><i class="ti ti-file-text"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="finder" id="finder">
+  <div class="wrap">
+    <div class="finder-head">
+      <div class="finder-head-left"><i class="ti ti-list-search"></i><span>جستجوی پیشرفته و فیلتر چندگانه</span></div>
+      <div class="finder-search"><i class="ti ti-search"></i><input type="text" placeholder="جستجوی نام قطعه، کد فنی یا برند..."></div>
+    </div>
+    <div class="finder-row">
+      <div class="finder-field">
+        <label>خودرو</label>
+        <select id="f-car">
+          <option value="">همه خودروها</option>
+          <option>پژو 206</option><option>پراید</option><option>سمند</option><option>تیبا</option>
+        </select>
+      </div>
+      <div class="finder-field">
+        <label>دسته قطعه</label>
+        <select id="f-cat">
+          <option value="">همه دسته‌ها</option>
+          <option>کیت کلاچ</option><option>دیسک و صفحه</option><option>بلبرینگ کلاچ</option><option>روغن گیربکس</option>
+        </select>
+      </div>
+      <div class="finder-field">
+        <label>برند</label>
+        <select id="f-brand">
+          <option value="">همه برندها</option>
+          <option>والئو</option><option>لوپر</option><option>ایران‌کلاچ</option>
+        </select>
+      </div>
+      <div class="finder-field">
+        <label>موجودی</label>
+        <select id="f-stock">
+          <option value="">همه کالاها</option>
+          <option value="yes">فقط موجود</option>
+          <option value="no">فقط ناموجود</option>
+        </select>
+      </div>
+      <div class="finder-field">
+        <label>حداکثر قیمت</label>
+        <input type="range" id="f-price" min="500000" max="6000000" step="100000" value="6000000">
+      </div>
+      <button class="finder-btn" onclick="applyFinder()"><i class="ti ti-filter"></i> اعمال فیلتر</button>
+    </div>
+    <p class="finder-result" id="finder-out">در حال نمایش <b>۸</b> قطعه از انبار مرکزی</p>
+  </div>
+</section>
+
+<section class="block" id="cats">
+  <div class="wrap">
+    <div class="block-head">
+      <div><p class="eyebrow">دسته‌بندی نامحدود</p><h2>مرور بر اساس دسته</h2></div>
+      <a class="more" href="#">مشاهده همه دسته‌ها <i class="ti ti-arrow-left"></i></a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card"><i class="ti ti-disc"></i><p class="name">دیسک و صفحه</p><p class="count">۴۱۰ کالا</p></div>
+      <div class="cat-card"><i class="ti ti-circles"></i><p class="name">بلبرینگ کلاچ</p><p class="count">۲۲۰ کالا</p></div>
+      <div class="cat-card"><i class="ti ti-box"></i><p class="name">کیت کلاچ</p><p class="count">۱۸۵ کالا</p></div>
+      <div class="cat-card"><i class="ti ti-droplet"></i><p class="name">روغن گیربکس</p><p class="count">۹۶ کالا</p></div>
+      <div class="cat-card"><i class="ti ti-settings"></i><p class="name">قطعات مصرفی گیربکس</p><p class="count">۳۱۰ کالا</p></div>
+      <div class="cat-card"><i class="ti ti-plug-connected"></i><p class="name">لوازم جانبی گیربکس</p><p class="count">۷۸ کالا</p></div>
+      <div class="cat-more">و بیش از ۳۴ زیردسته دیگر — قابل تعریف نامحدود در پنل مدیریت</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="best" style="padding-top:0;">
+  <div class="wrap">
+    <div class="block-head">
+      <div><p class="eyebrow">بر اساس فروش ۳۰ روز اخیر</p><h2>پرفروش‌ترین قطعات</h2></div>
+      <a class="more" href="#">مشاهده کاتالوگ کامل <i class="ti ti-arrow-left"></i></a>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+    <p class="related-label"><i class="ti ti-versions"></i>محصولات مشابه با کیت کلاچ پژو 206</p>
+    <div class="related-strip">
+      <div class="r-item"><i class="ti ti-disc"></i><p>دیسک کلاچ 206 تیپ ۵</p></div>
+      <div class="r-item"><i class="ti ti-circles"></i><p>بلبرینگ کلاچ 206</p></div>
+      <div class="r-item"><i class="ti ti-box"></i><p>کیت کلاچ 207</p></div>
+      <div class="r-item"><i class="ti ti-settings"></i><p>سیم کلاچ 206</p></div>
+      <div class="r-item"><i class="ti ti-tools"></i><p>ابزار تعویض کلاچ</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block admin-block" id="admin">
+  <div class="wrap">
+    <div class="block-head">
+      <div><p class="eyebrow">پنل مدیریت اختصاصی</p><h2>مدیریت کامل فروشگاه از یک داشبورد</h2></div>
+    </div>
+    <div class="admin-mock">
+      <div class="admin-topline">
+        <span>ADMIN / DASHBOARD</span>
+        <span>بروزرسانی لحظه‌ای</span>
+      </div>
+      <div class="admin-metrics">
+        <div class="admin-metric"><p class="label">فروش امروز</p><p class="val">۴۲,۸۰۰,۰۰۰</p><p class="delta">+۱۲٪ نسبت به دیروز</p></div>
+        <div class="admin-metric"><p class="label">سفارش‌های جدید</p><p class="val">۲۷</p><p class="delta">۹ در انتظار پرداخت</p></div>
+        <div class="admin-metric"><p class="label">کاربران فعال</p><p class="val">۱,۴۵۰</p><p class="delta">+۵۴ کاربر جدید</p></div>
+        <div class="admin-metric"><p class="label">موجودی کم</p><p class="val">۱۱ کالا</p><p class="delta" style="color:var(--amber);">نیاز به تأمین</p></div>
+      </div>
+      <div class="admin-body">
+        <div class="admin-panel-card">
+          <h5>آخرین سفارش‌ها</h5>
+          <div class="admin-row"><span>سفارش #10482 · احمدی</span><span class="st st-paid">پرداخت شد</span></div>
+          <div class="admin-row"><span>سفارش #10481 · محمدی</span><span class="st st-pending">در انتظار</span></div>
+          <div class="admin-row"><span>سفارش #10480 · کریمی</span><span class="st st-paid">پرداخت شد</span></div>
+          <div class="admin-row"><span>سفارش #10479 · رضایی</span><span class="st st-paid">پرداخت شد</span></div>
+        </div>
+        <div class="admin-panel-card">
+          <h5>موجودی انبار</h5>
+          <div class="stockbar"><div class="stockbar-top"><span>دیسک کلاچ پراید</span><span>۱۸٪</span></div><div class="stockbar-track"><div class="stockbar-fill" style="width:18%; background:var(--rust);"></div></div></div>
+          <div class="stockbar"><div class="stockbar-top"><span>کیت کلاچ 206</span><span>۶۴٪</span></div><div class="stockbar-track"><div class="stockbar-fill" style="width:64%;"></div></div></div>
+          <div class="stockbar"><div class="stockbar-top"><span>روغن گیربکس تیبا</span><span>۸۹٪</span></div><div class="stockbar-track"><div class="stockbar-fill" style="width:89%; background:var(--ok);"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-tags" style="margin-top:20px;">
+      <span><i class="ti ti-users"></i> مدیریت کاربران</span>
+      <span><i class="ti ti-discount-2"></i> تخفیف و کد هدیه</span>
+      <span><i class="ti ti-message"></i> پیامک وضعیت سفارش</span>
+      <span><i class="ti ti-chart-bar"></i> گزارش فروش</span>
+      <span><i class="ti ti-package"></i> مدیریت موجودی انبار</span>
+    </div>
+  </div>
+</section>
+
+<section class="block pay-strip">
+  <div class="wrap">
+    <div class="block-head">
+      <div><p class="eyebrow">درگاه پرداخت</p><h2>پرداخت امن و متنوع</h2></div>
+    </div>
+    <div class="pay-grid">
+      <div class="pay-card"><i class="ti ti-building-bank"></i><p class="t">اتصال به درگاه بانکی ایران</p><p class="d">پرداخت مستقیم و امن با تمام کارت‌های بانکی عضو شتاب</p></div>
+      <div class="pay-card"><i class="ti ti-credit-card-pay"></i><p class="t">پرداخت آنلاین</p><p class="d">تسویه فوری سفارش و صدور خودکار فاکتور رسمی</p></div>
+      <div class="pay-card"><i class="ti ti-transfer"></i><p class="t">کارت به کارت</p><p class="d">امکان پرداخت کارت به کارت برای سفارش‌های عمده و همکاران</p></div>
+    </div>
+    <div class="bank-logos">
+      <span>بانک ملی</span><span>بانک ملت</span><span>بانک سامان</span><span>زرین‌پال</span><span>آی‌دی‌پی</span>
+    </div>
+  </div>
+</section>
+
+<section class="seo-strip">
+  <div class="wrap">
+    <div style="padding:26px 0 0;"><p class="eyebrow">دیده شدن در گوگل</p><h2 style="font-size:22px; font-weight:800; margin:10px 0 0;">سئوی فنی کامل، از پایه تا اجرا</h2></div>
+    <div class="seo-row" style="padding-top:22px;">
+      <div class="seo-item"><i class="ti ti-link"></i><p>URL استاندارد و خوانا</p></div>
+      <div class="seo-item"><i class="ti ti-code"></i><p>Schema محصول و قیمت</p></div>
+      <div class="seo-item"><i class="ti ti-map"></i><p>نقشه سایت XML</p></div>
+      <div class="seo-item"><i class="ti ti-tag"></i><p>متاتگ‌های هوشمند</p></div>
+      <div class="seo-item"><i class="ti ti-brand-google"></i><p>بهینه برای موتور جستجوی گوگل</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="blog">
+  <div class="wrap">
+    <div class="block-head">
+      <div><p class="eyebrow">وبلاگ آموزشی</p><h2>راهنمای فنی و آموزش نگهداری خودرو</h2></div>
+      <a class="more" href="#">مشاهده همه مقالات <i class="ti ti-arrow-left"></i></a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-media"><i class="ti ti-alert-triangle"></i></div>
+        <div class="blog-body"><p class="blog-cat">آموزش تعمیر</p><p class="blog-title">۵ علامت هشدار خرابی صفحه کلاچ که نباید نادیده بگیرید</p><p class="blog-meta">۶ دقیقه مطالعه</p></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-media"><i class="ti ti-droplet"></i></div>
+        <div class="blog-body"><p class="blog-cat">نگهداری خودرو</p><p class="blog-title">هر چند کیلومتر باید روغن گیربکس را تعویض کنیم؟</p><p class="blog-meta">۴ دقیقه مطالعه</p></div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-media"><i class="ti ti-replace"></i></div>
+        <div class="blog-body"><p class="blog-cat">راهنمای خرید</p><p class="blog-title">تفاوت کیت کلاچ اورجینال و تقلبی در یک نگاه</p><p class="blog-meta">۵ دقیقه مطالعه</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0;">
+  <div class="wrap">
+    <div class="block-head">
+      <div><p class="eyebrow">نظرات مشتریان</p><h2>تجربه خریداران کلاچ‌مارکت</h2></div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+        <p class="review-text">قطعه دقیقاً مطابق مشخصات خودروم بود، بسته‌بندی و ارسالش هم خیلی سریع انجام شد.</p>
+        <div class="review-user"><div class="review-avatar">ر.ک</div>مکانیک، اصفهان</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-half-filled"></i></div>
+        <p class="review-text">قبل از خرید با کارشناس فنی تماس گرفتم و کمک کردن قطعه درست رو انتخاب کنم.</p>
+        <div class="review-user"><div class="review-avatar">م.ح</div>راننده تاکسی، تهران</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+        <p class="review-text">برای تعمیرگاهم به صورت عمده خرید می‌کنم، قیمت‌ها و اصالت کالا همیشه تضمین‌شده بوده.</p>
+        <div class="review-user"><div class="review-avatar">ص.ن</div>صاحب تعمیرگاه، کرج</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-strip">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="why-item"><i class="ti ti-certificate"></i><p class="t">ضمانت اصالت کالا</p><p class="d">تمام قطعات دارای هولوگرام اصالت و امکان استعلام آنلاین کد فنی هستند.</p></div>
+      <div class="why-item"><i class="ti ti-truck-delivery"></i><p class="t">ارسال از انبار مرکزی</p><p class="d">ارسال به سراسر کشور با پست پیشتاز و امکان تحویل اکسپرس در تهران.</p></div>
+      <div class="why-item"><i class="ti ti-headset"></i><p class="t">مشاوره فنی رایگان</p><p class="d">پیش از خرید با کارشناس فنی تماس بگیرید تا از تطابق قطعه مطمئن شوید.</p></div>
+      <div class="why-item"><i class="ti ti-rotate"></i><p class="t">۷ روز ضمانت بازگشت</p><p class="d">در صورت عدم تطابق قطعه با خودرو، امکان مرجوعی بدون قید و شرط.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="market-strip">
+  <div class="wrap">
+    <div class="market-head">
+      <p class="t">آماده اتصال به مارکت‌پلیس‌های بزرگ</p>
+      <p class="d">در فازهای بعدی توسعه، بدون تغییر ساختار اصلی سایت</p>
+    </div>
+    <div class="market-row">
+      <span><i class="ti ti-plug"></i>ترب</span>
+      <span><i class="ti ti-plug"></i>ایمالز</span>
+      <span><i class="ti ti-plug"></i>دیجی‌کالا</span>
+      <span><i class="ti ti-plug"></i>و سایر مارکت‌پلیس‌ها</span>
+    </div>
+  </div>
+</section>
+
+<section class="brand-strip">
+  <div class="wrap brand-row">
+    <span>VALEO</span><span>LuK</span><span>SACHS</span><span>ایران‌کلاچ</span><span>لوپر</span><span>EXEDY</span><span>ZF</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>کلاچ‌مارکت</h4>
+        <p style="font-size:12.5px; line-height:1.8; max-width:280px;">فروشگاه تخصصی دیسک، صفحه، بلبرینگ کلاچ و قطعات گیربکس با تضمین اصالت کالا و مشاوره فنی رایگان.</p>
+      </div>
+      <div>
+        <h4>دسته‌بندی</h4>
+        <ul><li>کیت کلاچ</li><li>دیسک و صفحه</li><li>بلبرینگ کلاچ</li><li>روغن گیربکس</li><li>قطعات مصرفی گیربکس</li></ul>
+      </div>
+      <div>
+        <h4>خدمات مشتریان</h4>
+        <ul><li>پیگیری سفارش</li><li>راهنمای خرید</li><li>ضمانت و مرجوعی</li><li>سوالات متداول</li></ul>
+      </div>
+      <div>
+        <h4>ارتباط با ما</h4>
+        <ul><li>021-9100XXXX</li><li>info@clutchmarket.ir</li><li>تهران، جاده مخصوص کرج</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ۱۴۰۴ کلاچ‌مارکت — تمامی حقوق محفوظ است</span>
+      <span style="font-family:'JetBrains Mono'; font-size:10.5px;">DEMO PREVIEW BUILD · V2</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const products = [
+  {name:"کیت کلاچ کامل پژو 206", brand:"والئو", car:"پژو 206", price:4250000, stock:true, cat:"کیت کلاچ", icon:"ti-box", sku:"CL-206-4820", rating:4.8, sold:312, spec:"قطر 228mm · 21 دندانه"},
+  {name:"دیسک و صفحه کلاچ پراید", brand:"لوپر", car:"پراید", price:1850000, stock:true, cat:"دیسک و صفحه", icon:"ti-disc", sku:"DP-PR-1140", rating:4.5, sold:540, spec:"قطر 190mm · 20 دندانه"},
+  {name:"بلبرینگ کلاچ سمند EF7", brand:"ایران‌کلاچ", car:"سمند", price:620000, stock:false, cat:"بلبرینگ کلاچ", icon:"ti-circles", sku:"BR-SM-0552", rating:4.2, sold:210, spec:"قطر داخلی 35mm"},
+  {name:"روغن گیربکس دنده‌ای تیبا", brand:"والئو", car:"تیبا", price:780000, stock:true, cat:"روغن گیربکس", icon:"ti-droplet", sku:"OL-TB-3301", rating:4.9, sold:890, spec:"75W-90 · 1 لیتر"},
+  {name:"کیت کلاچ پراید 111", brand:"لوپر", car:"پراید", price:3100000, stock:true, cat:"کیت کلاچ", icon:"ti-box", sku:"CL-PR-4415", rating:4.6, sold:275, spec:"قطر 190mm · 20 دندانه"},
+  {name:"دیسک کلاچ سمند سورن", brand:"ایران‌کلاچ", car:"سمند", price:1650000, stock:true, cat:"دیسک و صفحه", icon:"ti-disc", sku:"DP-SM-2290", rating:4.3, sold:198, spec:"قطر 215mm · 21 دندانه"},
+  {name:"بلبرینگ کلاچ پژو 206", brand:"والئو", car:"پژو 206", price:590000, stock:true, cat:"بلبرینگ کلاچ", icon:"ti-circles", sku:"BR-206-0871", rating:4.7, sold:430, spec:"قطر داخلی 32mm"},
+  {name:"روغن گیربکس اتومات تیبا", brand:"لوپر", car:"تیبا", price:1150000, stock:false, cat:"روغن گیربکس", icon:"ti-droplet", sku:"OL-TB-9012", rating:4.4, sold:150, spec:"ATF · 1 لیتر"},
+];
+
+function fa(n){ return n.toLocaleString('fa-IR'); }
+
+function renderProducts(list){
+  const grid = document.getElementById('prodGrid');
+  grid.innerHTML = '';
+  list.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'prod-card';
+    card.innerHTML = `
+      <div class="prod-media">
+        <span class="prod-badge">${p.sku}</span>
+        <div class="prod-actions"><i class="ti ti-heart"></i><i class="ti ti-scale"></i></div>
+        <i class="ti ${p.icon} icon-main"></i>
+        <div class="prod-imgdots"><span class="on"></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="prod-body">
+        <p class="prod-title">${p.name}</p>
+        <div class="prod-meta">
+          <span>${p.brand} · ${p.car}</span>
+          <span class="rate"><i class="ti ti-star-filled" style="font-size:11px;"></i>${p.rating}</span>
+        </div>
+        <span class="prod-spec">${p.spec}</span>
+        <span class="prod-stock ${p.stock?'stock-yes':'stock-no'}">${p.stock?'موجود در انبار':'ناموجود'}</span>
+        <div class="prod-foot">
+          <span class="prod-price">${fa(p.price)} <small>تومان</small></span>
+          ${p.stock
+            ? `<button class="add-btn"><i class="ti ti-shopping-cart-plus"></i></button>`
+            : `<button class="notify-btn"><i class="ti ti-bell"></i>اعلان موجودی</button>`}
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function applyFinder(){
+  const car = document.getElementById('f-car').value;
+  const cat = document.getElementById('f-cat').value;
+  const brand = document.getElementById('f-brand').value;
+  const stock = document.getElementById('f-stock').value;
+  const maxPrice = Number(document.getElementById('f-price').value);
+  const filtered = products.filter(p =>
+    (!car || p.car === car) &&
+    (!cat || p.cat === cat) &&
+    (!brand || p.brand === brand) &&
+    (!stock || (stock === 'yes' ? p.stock : !p.stock)) &&
+    (p.price <= maxPrice)
+  );
+  renderProducts(filtered);
+  document.getElementById('finder-out').innerHTML = `در حال نمایش <b>${fa(filtered.length)}</b> قطعه مطابق با استعلام شما`;
+  document.getElementById('best').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+renderProducts(products);
+</script>
+
+</body>
+</html>
